@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PapitasBros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --mustard:#F2B705;
+    --mustard-dark:#D69A00;
+    --red:#D62828;
+    --red-dark:#A81E1E;
+    --cream:#FFF3DA;
+    --charcoal:#2B1B17;
+    --charcoal-soft:#3E2A24;
+    --paper:#FFFDF8;
+    --green:#3F7D4C;
+    --shadow: 0 10px 24px rgba(43,27,23,0.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Nunito',sans-serif;
+    background:var(--cream);
+    color:var(--charcoal);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fredoka',sans-serif;
+    margin:0;
+  }
+  button{font-family:inherit; cursor:pointer;}
+  img{max-width:100%; display:block;}
+  
+  .view{
+    display:none;
+    min-height:100vh;
+    animation:fadeIn .35s ease;
+  }
+  .view.active{display:block;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  /* ---------- HOME ---------- */
+  #view-home{
+    background:
+      radial-gradient(circle at 15% 20%, rgba(242,183,5,0.30), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(214,40,40,0.16), transparent 45%),
+      var(--charcoal);
+    color:var(--paper);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:60px 6vw;
+    position:relative;
+  }
+  #view-home.active{display:flex;}
+  .hero-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:50px;
+    max-width:1180px;
+    width:100%;
+    flex-wrap:wrap;
+  }
+  .hero-text{flex:1 1 420px; min-width:300px;}
+  .logo-box{
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:6px;
+  }
+  .logo-emoji{
+    font-size:44px;
+    filter: drop-shadow(0 6px 0 rgba(0,0,0,0.25));
+    transform:rotate(-8deg);
+  }
+  .brand-title{
+    font-size:clamp(40px, 6.5vw, 78px);
+    font-weight:700;
+    letter-spacing:-1px;
+    line-height:0.95;
+  }
+  .brand-title span{color:var(--mustard);}
+  .brand-sub{
+    font-size:16px;
+    color:var(--mustard);
+    font-weight:700;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    margin-top:10px;
+  }
+  .brand-tag{
+    max-width:480px;
+    margin:18px 0 34px;
+    color:#e8dcc8;
+    font-size:16px;
+    line-height:1.55;
+  }
+  .home-actions{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    border:none;
+    border-radius:14px;
+    padding:18px 32px;
+    font-weight:800;
+    font-size:16px;
+    box-shadow:var(--shadow);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-3px);}
+  .btn:active{transform:translateY(0);}
+  .btn-primary{background:var(--red); color:var(--paper);}
+  .btn-mustard{background:var(--mustard); color:var(--charcoal);}
+  .btn-outline{background:transparent; color:var(--paper); border:2px solid var(--mustard);}
+  .btn-dark{background:var(--charcoal); color:var(--paper); border:2px solid var(--mustard-dark);}
+  .btn-danger{background:var(--red-dark); color:var(--paper);}
+  .btn-sm{padding:8px 14px; font-size:13px; border-radius:10px;}
+
+  .hero-visual{
+    flex:1 1 340px;
+    min-width:280px;
+    display:flex;
+    justify-content:center;
+    position:relative;
+  }
+  .hero-glow{
+    position:absolute;
+    width:340px; height:340px;
+    background:radial-gradient(circle, rgba(242,183,5,0.45), transparent 70%);
+    filter:blur(10px);
+    z-index:0;
+  }
+  .hero-photo-frame{
+    position:relative;
+    z-index:1;
+    width:340px;
+    height:340px;
+    border-radius:48% 52% 55% 45% / 45% 48% 52% 55%;
+    overflow:hidden;
+    border:6px solid var(--mustard);
+    box-shadow:0 25px 60px rgba(0,0,0,0.5);
+  }
+  .hero-photo-frame img{
+    width:100%; height:100%; object-fit:cover;
+  }
+  .hero-badge{
+    position:absolute;
+    bottom:-14px; right:6px;
+    background:var(--red);
+    color:var(--paper);
+    font-weight:800;
+    font-size:13px;
+    padding:10px 16px;
+    border-radius:40px;
+    box-shadow:var(--shadow);
+    z-index:2;
+    transform:rotate(-6deg);
+    border:3px solid var(--paper);
+  }
+  .home-fries-deco{
+    position:absolute;
+    bottom:0; left:0; right:0;
+    height:22px;
+    background:repeating-linear-gradient(90deg, var(--mustard) 0 26px, var(--red) 26px 52px);
+    opacity:0.9;
+  }
+
+  /* ---------- MODALES ---------- */
+  .modal-overlay{
+    display:none;
+    position:fixed; inset:0;
+    background:rgba(20,12,10,0.6);
+    align-items:center; justify-content:center;
+    z-index:50;
+    padding:20px;
+  }
+  .modal-overlay.active{display:flex;}
+  .modal-card{
+    background:var(--paper);
+    border-radius:18px;
+    max-width:380px;
+    width:100%;
+    padding:30px 28px 26px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.35);
+    position:relative;
+    border-top:10px solid var(--red);
+  }
+  .modal-close{
+    position:absolute; top:14px; right:16px;
+    background:none; border:none; font-size:20px; color:var(--charcoal); opacity:0.6;
+  }
+  .modal-card h2{font-size:26px; margin-bottom:4px;}
+  .modal-sub{color:#7a6a60; font-size:14px; margin-bottom:18px;}
+  .field{margin-bottom:14px; text-align:left;}
+  .field label{display:block; font-size:13px; font-weight:700; margin-bottom:5px; color:var(--charcoal-soft);}
+  .field input{
+    width:100%; padding:11px 13px; border-radius:10px;
+    border:2px solid #ecdfc9; font-size:15px; background:#fffdf8;
+  }
+  .field input:focus{outline:none; border-color:var(--mustard-dark);}
+  .login-error{
+    color:var(--red-dark); font-size:13px; font-weight:700;
+    margin:-4px 0 12px; display:none;
+  }
+  .login-error.show{display:block;}
+
+  /* ---------- SHARED HEADER ---------- */
+  .module-header{
+    background:var(--charcoal);
+    color:var(--paper);
+    padding:16px 26px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .module-header .brand-mini{
+    font-size:22px; font-weight:700; display:flex; align-items:center; gap:8px;
+  }
+  .module-tag{
+    font-size:12px; letter-spacing:2px; text-transform:uppercase;
+    background:var(--mustard); color:var(--charcoal); font-weight:800;
+    padding:5px 12px; border-radius:20px;
+  }
+  .module-body{
+    max-width:1100px;
+    margin:0 auto;
+    padding:30px 22px 60px;
+  }
+
+  /* ---------- CLIENTE ---------- */
+  .menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));
+    gap:22px;
+    margin-top:22px;
+  }
+  .dish-card{
+    background:var(--paper);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    display:flex;
+    flex-direction:column;
+    transition:transform .15s ease;
+    position:relative;
+  }
+  .dish-card:hover{transform:translateY(-4px);}
+  .dish-card.out-of-stock{opacity:0.65; filter:grayscale(0.5);}
+  .dish-top{
+    background:repeating-linear-gradient(45deg, var(--red) 0 12px, var(--mustard) 12px 24px);
+    height:8px; width:100%;
+  }
+  .dish-photo{
+    width:100%;
+    height:140px;
+    overflow:hidden;
+    background:#f1e6cf;
+    position:relative;
+  }
+  .dish-photo img{
+    width:100%; height:100%; object-fit:cover;
+    transition:transform .3s ease;
+  }
+  .dish-card:hover .dish-photo img{transform:scale(1.06);}
+  .dish-info{padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1;}
+  .dish-name{font-weight:800; font-size:16px; line-height:1.25;}
+  .dish-price{color:var(--red-dark); font-weight:800; font-size:17px;}
+  .dish-add-row{
+    display:flex; align-items:center; justify-content:space-between; margin-top:auto; gap:10px;
+  }
+  .qty-stepper{
+    display:flex; align-items:center; gap:8px;
+    background:var(--cream); border-radius:10px; padding:4px 8px;
+  }
+  .qty-stepper button{
+    background:var(--mustard); border:none; width:24px; height:24px; border-radius:6px;
+    font-weight:800; font-size:14px;
+  }
+  .qty-stepper span{min-width:16px; text-align:center; font-weight:800;}
+  .add-btn{
+    background:var(--red); color:var(--paper); border:none; border-radius:10px;
+    padding:9px 14px; font-weight:800; font-size:13px;
+  }
+  .stock-badge{
+    position:absolute; top:10px; right:10px;
+    background:var(--red-dark); color:#fff;
+    font-size:11px; font-weight:800; padding:4px 8px; border-radius:6px;
+    text-transform:uppercase; z-index:2;
+  }
+
+  .cart-panel{
+    position:fixed;
+    right:0; top:0; bottom:0;
+    width:340px; max-width:90vw;
+    background:var(--paper);
+    box-shadow:-10px 0 30px rgba(0,0,0,0.15);
+    transform:translateX(100%);
+    transition:transform .3s ease;
+    z-index:40;
+    display:flex; flex-direction:column;
+  }
+  .cart-panel.open{transform:translateX(0);}
+  .cart-header{
+    background:var(--red); color:var(--paper); padding:18px 20px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .cart-items{flex:1; overflow-y:auto; padding:14px 18px;}
+  .cart-line{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:10px 0; border-bottom:1px dashed #e6d8bd; font-size:14px; gap:10px;
+  }
+  .cart-line-photo{width:44px; height:44px; border-radius:8px; overflow:hidden; flex-shrink:0;}
+  .cart-line-photo img{width:100%; height:100%; object-fit:cover;}
+  .cart-line-text{flex:1;}
+  .cart-line small{display:block; color:#8a7a6c;}
+  .cart-remove{background:none; border:none; color:var(--red-dark); font-size:18px;}
+  .cart-footer{padding:16px 20px; border-top:2px solid var(--cream); display:flex; flex-direction:column; gap:8px;}
+  .cart-total-row{display:flex; justify-content:space-between; font-weight:800; font-size:18px; margin-bottom:4px;}
+  .cart-fab{
+    position:fixed; right:24px; bottom:24px; z-index:35;
+    background:var(--red); color:var(--paper); border:none;
+    border-radius:50px; padding:16px 22px; font-weight:800;
+    box-shadow:var(--shadow); font-size:15px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .cart-badge{
+    background:var(--mustard); color:var(--charcoal); border-radius:50%;
+    width:22px; height:22px; display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:800;
+  }
+  .empty-msg{color:#a08f7f; text-align:center; padding:20px 10px; font-size:14px;}
+
+  /* TICKET CONFIRMATION */
+  .ticket-overlay{
+    display:none; position:fixed; inset:0; z-index:60;
+    background:rgba(20,12,10,0.6); align-items:center; justify-content:center; padding:20px;
+  }
+  .ticket-overlay.active{display:flex;}
+  .ticket{
+    background:var(--paper);
+    width:100%; max-width:340px;
+    border-radius:6px;
+    padding:26px 22px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.4);
+    position:relative;
+    font-family:'Nunito',sans-serif;
+  }
+  .ticket h3{text-align:center; font-family:'Fredoka',sans-serif; font-size:22px;}
+  .ticket .ticket-num{
+    text-align:center; font-size:32px; font-weight:800; color:var(--red);
+    margin:4px 0 10px;
+  }
+  .ticket-client-info{
+    background:var(--cream);
+    padding:10px 12px;
+    border-radius:8px;
+    font-size:12px;
+    margin-bottom:12px;
+    border:1px dashed #e2d3b5;
+  }
+  .ticket-client-info div{ margin-bottom:2px; }
+  .ticket-line{display:flex; justify-content:space-between; font-size:13px; padding:4px 0; border-bottom:1px dotted #ddd;}
+  .ticket-total{display:flex; justify-content:space-between; font-weight:800; margin-top:10px; font-size:15px;}
+  .ticket-note{text-align:center; font-size:12px; color:#8a7a6c; margin-top:14px;}
+
+  /* ---------- CAJERO / GERENCIA ---------- */
+  .stat-row{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:16px; margin-bottom:26px;
+  }
+  .stat-card{
+    background:var(--paper); border-radius:14px; padding:18px 20px;
+    box-shadow:var(--shadow); border-left:6px solid var(--mustard);
+  }
+  .stat-card .label{font-size:12px; text-transform:uppercase; letter-spacing:1px; color:#8a7a6c; font-weight:700;}
+  .stat-card .value{font-size:26px; font-weight:800; margin-top:4px; color:var(--charcoal);}
+  .stat-card.money{border-left-color:var(--green);}
+  .stat-card.money .value{color:var(--green);}
+
+  .order-card{
+    background:var(--paper); border-radius:14px; padding:16px 18px;
+    box-shadow:var(--shadow); margin-bottom:14px;
+    border-left:6px solid var(--red);
+  }
+  .order-card.done{border-left-color:var(--green); opacity:0.8;}
+  .order-card.cancelled{border-left-color:#8a7a6c; opacity:0.6; background:#f4efe6;}
+  .order-card-top{display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:8px;}
+  .order-card-top strong{font-size:16px;}
+  .order-client-data{font-size:12px; color:var(--charcoal-soft); background:var(--cream); padding:6px 10px; border-radius:6px; margin-bottom:8px;}
+  .order-items{font-size:13.5px; color:#5c4b41; margin:6px 0;}
+  .order-items div{padding:2px 0;}
+  .order-bottom{display:flex; justify-content:space-between; align-items:center; margin-top:10px; gap:10px; flex-wrap:wrap;}
+  .badge{
+    font-size:11px; font-weight:800; padding:4px 10px; border-radius:20px;
+    text-transform:uppercase; letter-spacing:0.5px;
+  }
+  .badge.pend{background:#fdecec; color:var(--red-dark);}
+  .badge.done{background:#e7f3e9; color:var(--green);}
+  .badge.canc{background:#e0dcd5; color:#555;}
+
+  .panel-box{
+    background:var(--paper); border-radius:16px; padding:22px;
+    box-shadow:var(--shadow); margin-bottom:24px;
+  }
+  .panel-box h3{margin-bottom:14px;}
+  .form-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(140px,1fr)); gap:12px; align-items:end;}
+  .form-grid .field{margin-bottom:0;}
+  .section-title{font-size:22px; margin-bottom:4px;}
+  .section-sub{color:#8a7a6c; font-size:14px; margin-bottom:8px;}
+
+  .admin-table{width:100%; border-collapse:collapse; margin-top:10px; font-size:14px;}
+  .admin-table th, .admin-table td{padding:10px 12px; text-align:left; border-bottom:1px solid #e2d7c5;}
+  .admin-table th{background:var(--cream); font-weight:800; color:var(--charcoal-soft);}
+  .admin-actions{display:flex; gap:6px; flex-wrap:wrap;}
+
+  @media (max-width:640px){
+    .cart-panel{width:100%;}
+    .hero-wrap{justify-content:center; text-align:center;}
+    .home-actions{justify-content:center;}
+    .hero-photo-frame{width:260px; height:260px;}
+    .hero-glow{width:260px; height:260px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ VIEW: HOME ============ -->
+<section id="view-home" class="view active">
+  <div class="hero-wrap">
+    <div class="hero-text">
+      <div class="logo-box">
+        <div class="logo-emoji">🍟</div>
+        <h1 class="brand-title">Papitas<span>Bros</span></h1>
+      </div>
+      <div class="brand-sub">Fast Food Co.</div>
+      <p class="brand-tag">Papas crujientes, hamburguesas jugosas y el combo perfecto para cualquier antojo. Elige tu lado del mostrador.</p>
+      <div class="home-actions">
+        <button class="btn btn-mustard" onclick="goTo('cliente')">🧑‍🍳 Soy Cliente</button>
+        <button class="btn btn-outline" onclick="openLogin()">🔐 Iniciar Sesión</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-glow"></div>
+      <div class="hero-photo-frame">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Hamburger_(5).jpg?width=700" alt="Hamburguesa PapitasBros">
+      </div>
+      <div class="hero-badge">100% sabor Bros 🔥</div>
+    </div>
+  </div>
+  <div class="home-fries-deco"></div>
+</section>
+
+<!-- ============ LOGIN MODAL ============ -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeLogin()">✕</button>
+    <h2>Iniciar Sesión</h2>
+    <p class="modal-sub">Acceso para Cajero y Gerencia de PapitasBros.</p>
+    <div class="field">
+      <label>Usuario</label>
+      <input type="text" id="loginUser" placeholder="Usuario">
+    </div>
+    <div class="field">
+      <label>Contraseña</label>
+      <input type="password" id="loginPass" placeholder="Contraseña">
+    </div>
+    <div class="login-error" id="loginError">Usuario o contraseña incorrectos.</div>
+    <button class="btn btn-primary" style="width:100%" onclick="tryLogin()">Ingresar</button>
+  </div>
+</div>
+
+<!-- ============ MODAL REGISTRO DATOS CLIENTE ============ -->
+<div class="modal-overlay" id="clientDataModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeClientDataModal()">✕</button>
+    <h2>Datos del Cliente</h2>
+    <p class="modal-sub">Ingresa tus datos para generar tu recibo oficial.</p>
+    <div class="field">
+      <label>Nombre Completo *</label>
+      <input type="text" id="clientName" placeholder="Ej. Juan Pérez">
+    </div>
+    <div class="field">
+      <label>Teléfono *</label>
+      <input type="tel" id="clientPhone" placeholder="Ej. 0991234567">
+    </div>
+    <div class="field">
+      <label>Cédula / DNI</label>
+      <input type="text" id="clientDni" placeholder="Ej. 1712345678">
+    </div>
+    <div class="login-error" id="clientDataError">Por favor, ingresa al menos tu Nombre y Teléfono.</div>
+    <button class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="confirmarPedidoConDatos()">Confirmar Pedido</button>
+  </div>
+</div>
+
+<!-- ============ VIEW: CLIENTE ============ -->
+<section id="view-cliente" class="view">
+  <header class="module-header">
+    <div class="brand-mini">🍟 PapitasBros</div>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span class="module-tag">Cliente</span>
+      <button class="btn btn-dark btn-sm" onclick="goTo('home')">⬅ Salir</button>
+    </div>
+  </header>
+  <div class="module-body">
+    <h2 class="section-title">Menú del día</h2>
+    <p class="section-sub">Elige tus platillos favoritos y arma tu orden. Nosotros nos encargamos del resto.</p>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+
+  <button class="cart-fab" onclick="toggleCart(true)">
+    🧾 Ver orden <span class="cart-badge" id="cartBadge">0</span>
+  </button>
+
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <strong>Tu orden</strong>
+      <button class="modal-close" style="color:#fff; position:static;" onclick="toggleCart(false)">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row"><span>Total</span><span id="cartTotal">$0.00</span></div>
+      <button class="btn btn-primary" style="width:100%" onclick="abrirFormularioCliente()">Generar orden</button>
+      <button class="btn btn-danger btn-sm" style="width:100%" onclick="cancelarPedidoCliente()">❌ Cancelar pedido</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TICKET CONFIRMATION ============ -->
+<div class="ticket-overlay" id="ticketOverlay">
+  <div class="ticket">
+    <h3>🍟 PapitasBros</h3>
+    <div class="section-sub" style="text-align:center;">Recibo de compra</div>
+    <div class="ticket-num" id="ticketNum">#0</div>
+    
+    <!-- Bloque Datos del Cliente -->
+    <div class="ticket-client-info" id="ticketClientData"></div>
+
+    <div id="ticketLines"></div>
+    <div class="ticket-total"><span>Total</span><span id="ticketTotal">$0.00</span></div>
+    <p class="ticket-note">Muestra este número al cajero para pagar y recibir tu pedido.</p>
+    <button class="btn btn-mustard" style="width:100%; margin-top:14px;" onclick="closeTicket()">Listo</button>
+  </div>
+</div>
+
+<!-- ============ VIEW: CAJERO ============ -->
+<section id="view-cajero" class="view">
+  <header class="module-header">
+    <div class="brand-mini">🍟 PapitasBros</div>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span class="module-tag">Cajero · Palomo</span>
+      <button class="btn btn-dark btn-sm" onclick="logout()">⬅ Cerrar sesión</button>
+    </div>
+  </header>
+  <div class="module-body">
+    <h2 class="section-title">Órdenes de clientes</h2>
+    <p class="section-sub">Cobra la orden y regístrala como entregada para sumar las ganancias del día.</p>
+    <div class="stat-row">
+      <div class="stat-card"><div class="label">Órdenes pendientes</div><div class="value" id="cajeroPendientes">0</div></div>
+      <div class="stat-card money"><div class="label">Cobrado hoy</div><div class="value" id="cajeroCobrado">$0.00</div></div>
+    </div>
+    <div id="cajeroOrdersList"></div>
+  </div>
+</section>
+
+<!-- ============ VIEW: GERENCIA ============ -->
+<section id="view-gerencia" class="view">
+  <header class="module-header">
+    <div class="brand-mini">🍟 PapitasBros</div>
+    <div style="display:flex; align-items:center; gap:12px;">
+      <span class="module-tag">Gerencia · Jordy</span>
+      <button class="btn btn-dark btn-sm" onclick="logout()">⬅ Cerrar sesión</button>
+    </div>
+  </header>
+  <div class="module-body">
+    <h2 class="section-title">Panel de gerencia</h2>
+    <p class="section-sub">Supervisa las ganancias del negocio y administra el menú.</p>
+    <div class="stat-row">
+      <div class="stat-card money"><div class="label">Ganancias totales</div><div class="value" id="gerGanancias">$0.00</div></div>
+      <div class="stat-card"><div class="label">Órdenes cobradas</div><div class="value" id="gerCobradas">0</div></div>
+      <div class="stat-card"><div class="label">Platillos en el menú</div><div class="value" id="gerPlatillos">0</div></div>
+    </div>
+
+    <div class="panel-box">
+      <h3>🛠️ Administrar Menú (Stock y Eliminación)</h3>
+      <div style="overflow-x:auto;">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Platillo</th>
+              <th>Precio</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="gerMenuTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <h3>➕ Agregar nuevo platillo</h3>
+      <div class="form-grid">
+        <div class="field" style="grid-column:span 2;"><label>Nombre del platillo</label><input type="text" id="newDishName" placeholder="Ej. Papas Bros Picantes"></div>
+        <div class="field"><label>Precio (USD)</label><input type="number" id="newDishPrice" step="0.01" min="0" placeholder="3.50"></div>
+        <div class="field" style="grid-column:span 2;"><label>URL de la imagen (foto real)</label><input type="text" id="newDishImg" placeholder="https://..."></div>
+        <div class="field"><button class="btn btn-mustard" style="width:100%" onclick="agregarPlatillo()">Agregar</button></div>
+      </div>
+    </div>
+
+    <div class="panel-box">
+      <h3>📜 Historial de cobros</h3>
+      <div id="gerHistorial"><p class="empty-msg">Aún no hay órdenes cobradas.</p></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // ---------------- STATE ----------------
+  const WM = 'https://commons.wikimedia.org/wiki/Special:FilePath/';
+  let menu = [
+    {id:1, name:'Papas Bros Clásicas', price:2.50, inStock: true, img: WM + 'French_Fries.JPG?width=500'},
+    {id:2, name:'Papas con Queso y Tocino', price:3.25, inStock: true, img: WM + "Cheesy_Bacon_Fries_from_McDonald%27s.jpg?width=500"},
+    {id:3, name:'Hamburguesa Bros Clásica', price:4.50, inStock: true, img: WM + 'Hamburger_sandwich.jpg?width=500'},
+    {id:4, name:'Hamburguesa Doble Bacon', price:5.75, inStock: true, img: WM + 'Fat_Bacon_Burger_at_restaurant_Fat_Lizard.jpg?width=500'},
+    {id:5, name:'Hot Dog Callejero', price:3.00, inStock: true, img: WM + 'Hot_Dog.jpg?width=500'},
+    {id:6, name:'Alitas BBQ x6', price:5.50, inStock: true, img: WM + 'Bbq_chicken_wings.JPG?width=500'},
+    {id:7, name:'Tacos Bros x3', price:3.75, inStock: true, img: WM + 'Tacos.jpg?width=500'},
+    {id:8, name:'Burrito Bros', price:4.25, inStock: true, img: WM + 'Burrito.JPG?width=500'},
+    {id:9, name:'Pizza Personal', price:4.00, inStock: true, img: WM + 'Slice_of_pizza.jpg?width=500'},
+    {id:10, name:'Malteada de Chocolate', price:3.25, inStock: true, img: WM + 'Milkshake.jpg?width=500'}
+  ];
+  let nextDishId = 11;
+  let cart = {}; 
+  let orders = []; 
+  let orderCounter = 100;
+  let ganancias = 0;
+
+  // ---------------- NAVIGATION ----------------
+  function goTo(view){
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + view).classList.add('active');
+    if(view === 'cliente'){ renderMenu(); renderCart(); }
+    if(view === 'cajero'){ renderCajero(); }
+    if(view === 'gerencia'){ renderGerencia(); }
+    window.scrollTo(0,0);
+  }
+  function logout(){ goTo('home'); }
+
+  // ---------------- LOGIN ----------------
+  function openLogin(){
+    document.getElementById('loginModal').classList.add('active');
+    document.getElementById('loginError').classList.remove('show');
+    document.getElementById('loginUser').value = '';
+    document.getElementById('loginPass').value = '';
+  }
+  function closeLogin(){ document.getElementById('loginModal').classList.remove('active'); }
+  function tryLogin(){
+    const u = document.getElementById('loginUser').value.trim();
+    const p = document.getElementById('loginPass').value;
+    const err = document.getElementById('loginError');
+    if(u === 'Palomo' && p === 'Deadpool'){
+      closeLogin(); goTo('cajero');
+    } else if(u === 'Jordy' && p === 'Deadpool'){
+      closeLogin(); goTo('gerencia');
+    } else {
+      err.classList.add('show');
+    }
+  }
+
+  // ---------------- CLIENTE: MENU + CART ----------------
+  function renderMenu(){
+    const grid = document.getElementById('menuGrid');
+    grid.innerHTML = '';
+    menu.forEach(dish => {
+      const qty = cart[dish.id] || 0;
+      const card = document.createElement('div');
+      card.className = 'dish-card' + (!dish.inStock ? ' out-of-stock' : '');
+      
+      const stockBadge = !dish.inStock ? '<div class="stock-badge">Agotado</div>' : '';
+      const controlsHtml = dish.inStock ? `
+        <div class="qty-stepper">
+          <button onclick="changeQty(${dish.id}, -1)">−</button>
+          <span id="qty-${dish.id}">${qty}</span>
+          <button onclick="changeQty(${dish.id}, 1)">+</button>
+        </div>
+        <button class="add-btn" onclick="addToCart(${dish.id})">Agregar</button>
+      ` : `<span style="font-size:12px; color:var(--red-dark); font-weight:800;">No disponible</span>`;
+
+      card.innerHTML = `
+        <div class="dish-top"></div>
+        <div class="dish-photo">
+          ${stockBadge}
+          <img src="${dish.img}" alt="${dish.name}" loading="lazy">
+        </div>
+        <div class="dish-info">
+          <div class="dish-name">${dish.name}</div>
+          <div class="dish-price">$${dish.price.toFixed(2)}</div>
+          <div class="dish-add-row">
+            ${controlsHtml}
+          </div>
+        </div>`;
+      grid.appendChild(card);
+    });
+  }
+  function changeQty(id, delta){
+    const el = document.getElementById('qty-' + id);
+    if(!el) return;
+    let val = parseInt(el.textContent) + delta;
+    if(val < 0) val = 0;
+    el.textContent = val;
+  }
+  function addToCart(id){
+    const el = document.getElementById('qty-' + id);
+    if(!el) return;
+    const qty = parseInt(el.textContent);
+    if(qty <= 0) return;
+    cart[id] = (cart[id] || 0) + qty;
+    el.textContent = 0;
+    renderCart();
+    toggleCart(true);
+  }
+  function removeFromCart(id){
+    delete cart[id];
+    renderCart();
+  }
+  function cancelarPedidoCliente(){
+    if(Object.keys(cart).length === 0) return;
+    if(confirm("¿Estás seguro de que deseas cancelar la orden actual?")){
+      cart = {};
+      renderCart();
+      renderMenu();
+      toggleCart(false);
+    }
+  }
+  function renderCart(){
+    const itemsBox = document.getElementById('cartItems');
+    const ids = Object.keys(cart);
+    let total = 0;
+    let count = 0;
+    if(ids.length === 0){
+      itemsBox.innerHTML = '<p class="empty-msg">Aún no has agregado platillos.<br>Elige algo del menú 🍟</p>';
+    } else {
+      itemsBox.innerHTML = '';
+      ids.forEach(id => {
+        const dish = menu.find(d => d.id == id);
+        if(!dish) return;
+        const qty = cart[id];
+        const lineTotal = dish.price * qty;
+        total += lineTotal;
+        count += qty;
+        const line = document.createElement('div');
+        line.className = 'cart-line';
+        line.innerHTML = `
+          <div class="cart-line-photo"><img src="${dish.img}" alt="${dish.name}"></div>
+          <div class="cart-line-text">${dish.name}<small>${qty} x $${dish.price.toFixed(2)} = $${lineTotal.toFixed(2)}</small></div>
+          <button class="cart-remove" onclick="removeFromCart(${id})">✕</button>`;
+        itemsBox.appendChild(line);
+      });
+    }
+    document.getElementById('cartTotal').textContent = '$' + total.toFixed(2);
+    document.getElementById('cartBadge').textContent = count;
+  }
+  function toggleCart(open){
+    document.getElementById('cartPanel').classList.toggle('open', open);
+  }
+
+  // ---------------- REGISTRO Y GENERACIÓN DE ORDEN ----------------
+  function abrirFormularioCliente(){
+    if(Object.keys(cart).length === 0) return;
+    document.getElementById('clientName').value = '';
+    document.getElementById('clientPhone').value = '';
+    document.getElementById('clientDni').value = '';
+    document.getElementById('clientDataError').classList.remove('show');
+    document.getElementById('clientDataModal').classList.add('active');
+  }
+
+  function closeClientDataModal(){
+    document.getElementById('clientDataModal').classList.remove('active');
+  }
+
+  function confirmarPedidoConDatos(){
+    const name = document.getElementById('clientName').value.trim();
+    const phone = document.getElementById('clientPhone').value.trim();
+    const dni = document.getElementById('clientDni').value.trim() || 'N/A';
+    const err = document.getElementById('clientDataError');
+
+    if(!name || !phone){
+      err.classList.add('show');
+      return;
+    }
+
+    closeClientDataModal();
+    generarOrden({name, phone, dni});
+  }
+
+  function generarOrden(clientInfo){
+    const ids = Object.keys(cart);
+    if(ids.length === 0) return;
+    orderCounter++;
+    const items = ids.map(id => {
+      const dish = menu.find(d => d.id == id);
+      return {name: dish.name, img: dish.img, price: dish.price, qty: cart[id]};
+    });
+    const total = items.reduce((s,i) => s + i.price * i.qty, 0);
+    const order = {
+      id: orderCounter,
+      client: clientInfo,
+      items, total,
+      status: 'pendiente',
+      time: new Date().toLocaleTimeString('es-EC', {hour:'2-digit', minute:'2-digit'})
+    };
+    orders.push(order);
+    cart = {};
+    renderCart();
+    renderMenu();
+    toggleCart(false);
+    showTicket(order);
+  }
+
+  function showTicket(order){
+    document.getElementById('ticketNum').textContent = '#' + order.id;
+    
+    // Rellenar datos del cliente
+    const clientBox = document.getElementById('ticketClientData');
+    clientBox.innerHTML = `
+      <div><strong>Cliente:</strong> ${order.client.name}</div>
+      <div><strong>Teléfono:</strong> ${order.client.phone}</div>
+      <div><strong>Cédula/DNI:</strong> ${order.client.dni}</div>
+    `;
+
+    const lines = document.getElementById('ticketLines');
+    lines.innerHTML = '';
+    order.items.forEach(i => {
+      const row = document.createElement('div');
+      row.className = 'ticket-line';
+      row.innerHTML = `<span>${i.name} x${i.qty}</span><span>$${(i.price*i.qty).toFixed(2)}</span>`;
+      lines.appendChild(row);
+    });
+    document.getElementById('ticketTotal').textContent = '$' + order.total.toFixed(2);
+    document.getElementById('ticketOverlay').classList.add('active');
+  }
+  function closeTicket(){ document.getElementById('ticketOverlay').classList.remove('active'); }
+
+  // ---------------- CAJERO ----------------
+  function renderCajero(){
+    const list = document.getElementById('cajeroOrdersList');
+    const pendientes = orders.filter(o => o.status === 'pendiente');
+    const cobradoHoy = orders.filter(o => o.status === 'cobrado').reduce((s,o) => s + o.total, 0);
+    document.getElementById('cajeroPendientes').textContent = pendientes.length;
+    document.getElementById('cajeroCobrado').textContent = '$' + cobradoHoy.toFixed(2);
+
+    if(orders.length === 0){
+      list.innerHTML = '<p class="empty-msg">No hay órdenes registradas todavía.</p>';
+      return;
+    }
+    list.innerHTML = '';
+    orders.slice().reverse().forEach(o => {
+      const card = document.createElement('div');
+      let statusClass = o.status === 'cobrado' ? ' done' : (o.status === 'cancelado' ? ' cancelled' : '');
+      card.className = 'order-card' + statusClass;
+      
+      const itemsHtml = o.items.map(i => `<div>${i.name} x${i.qty} — $${(i.price*i.qty).toFixed(2)}</div>`).join('');
+      
+      let badgeTag = `<span class="badge pend">Pendiente</span>`;
+      if(o.status === 'cobrado') badgeTag = `<span class="badge done">Cobrada</span>`;
+      if(o.status === 'cancelado') badgeTag = `<span class="badge canc">Cancelada</span>`;
+
+      let actionBtns = '';
+      if(o.status === 'pendiente'){
+        actionBtns = `
+          <div>
+            <button class="btn btn-primary btn-sm" onclick="cobrarOrden(${o.id})">Cobrar</button>
+            <button class="btn btn-danger btn-sm" onclick="cancelarOrdenCajero(${o.id})">Cancelar</button>
+          </div>
+        `;
+      }
+
+      const clientInfoText = o.client ? `👤 <strong>Cliente:</strong> ${o.client.name} | 📞 ${o.client.phone} | 🆔 ${o.client.dni}` : '👤 Cliente Anónimo';
+
+      card.innerHTML = `
+        <div class="order-card-top">
+          <strong>Orden #${o.id}</strong>
+          ${badgeTag}
+        </div>
+        <div class="order-client-data">${clientInfoText}</div>
+        <div class="order-items">${itemsHtml}</div>
+        <div class="order-bottom">
+          <span>🕒 ${o.time} · Total <strong>$${o.total.toFixed(2)}</strong></span>
+          ${actionBtns}
+        </div>`;
+      list.appendChild(card);
+    });
+  }
+  function cobrarOrden(id){
+    const order = orders.find(o => o.id === id);
+    if(!order || order.status !== 'pendiente') return;
+    order.status = 'cobrado';
+    ganancias += order.total;
+    renderCajero();
+  }
+  function cancelarOrdenCajero(id){
+    if(confirm(`¿Deseas cancelar la Orden #${id}?`)){
+      const order = orders.find(o => o.id === id);
+      if(order) order.status = 'cancelado';
+      renderCajero();
+    }
+  }
+
+  // ---------------- GERENCIA ----------------
+  function renderGerencia(){
+    document.getElementById('gerGanancias').textContent = '$' + ganancias.toFixed(2);
+    document.getElementById('gerCobradas').textContent = orders.filter(o => o.status === 'cobrado').length;
+    document.getElementById('gerPlatillos').textContent = menu.length;
+
+    renderGerenciaMenuTable();
+
+    const hist = document.getElementById('gerHistorial');
+    const cobradas = orders.filter(o => o.status === 'cobrado');
+    if(cobradas.length === 0){
+      hist.innerHTML = '<p class="empty-msg">Aún no hay órdenes cobradas.</p>';
+      return;
+    }
+    hist.innerHTML = '';
+    cobradas.slice().reverse().forEach(o => {
+      const row = document.createElement('div');
+      row.className = 'order-card done';
+      const itemsHtml = o.items.map(i => `<div>${i.name} x${i.qty}</div>`).join('');
+      const clientText = o.client ? `👤 ${o.client.name} (C.I./DNI: ${o.client.dni})` : '';
+      row.innerHTML = `
+        <div class="order-card-top">
+          <strong>Orden #${o.id}</strong>
+          <span class="badge done">$${o.total.toFixed(2)}</span>
+        </div>
+        <div class="order-client-data">${clientText}</div>
+        <div class="order-items">${itemsHtml}</div>
+        <div class="order-bottom"><span>🕒 ${o.time}</span></div>`;
+      hist.appendChild(row);
+    });
+  }
+
+  function renderGerenciaMenuTable(){
+    const tbody = document.getElementById('gerMenuTable');
+    tbody.innerHTML = '';
+    menu.forEach(dish => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><strong>${dish.name}</strong></td>
+        <td>$${dish.price.toFixed(2)}</td>
+        <td>
+          <span class="badge ${dish.inStock ? 'done' : 'pend'}">
+            ${dish.inStock ? 'Disponible' : 'Agotado'}
+          </span>
+        </td>
+        <td class="admin-actions">
+          <button class="btn ${dish.inStock ? 'btn-mustard' : 'btn-dark'} btn-sm" onclick="toggleStock(${dish.id})">
+            ${dish.inStock ? 'Marcar Agotado' : 'Habilitar Stock'}
+          </button>
+          <button class="btn btn-danger btn-sm" onclick="eliminarPlatillo(${dish.id})">Eliminar</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function toggleStock(id){
+    const dish = menu.find(d => d.id === id);
+    if(dish){
+      dish.inStock = !dish.inStock;
+      renderGerencia();
+    }
+  }
+
+  function eliminarPlatillo(id){
+    if(confirm('¿Seguro que deseas eliminar este platillo del menú?')){
+      menu = menu.filter(d => d.id !== id);
+      delete cart[id];
+      renderGerencia();
+    }
+  }
+
+  function agregarPlatillo(){
+    const name = document.getElementById('newDishName').value.trim();
+    const price = parseFloat(document.getElementById('newDishPrice').value);
+    const img = document.getElementById('newDishImg').value.trim();
+    if(!name || isNaN(price) || price <= 0 || !img){
+      alert('Completa el nombre, un precio válido y la URL de la imagen del nuevo platillo.');
+      return;
+    }
+    menu.push({id: nextDishId++, name, price, inStock: true, img});
+    document.getElementById('newDishName').value = '';
+    document.getElementById('newDishPrice').value = '';
+    document.getElementById('newDishImg').value = '';
+    renderGerencia();
+  }
+
+  // init
+  renderMenu();
+</script>
+</body>
+</html>
